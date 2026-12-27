@@ -1,0 +1,68 @@
+{
+  "name": "Error Alert - RAG Report Generator",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "21d62ff6-c412-445d-9ea6-c68c1cb4b00f",
+      "name": "Error Trigger",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "dasdebosmita2024@gmail.com",
+        "subject": "=Workflow failed: {{ $json.workflow.name }}",
+        "emailType": "text",
+        "message": "=The workflow \"{{ $json.workflow.name }}\" failed.\n\nFailed node: {{ $json.execution.lastNodeExecuted }}\nError: {{ $json.execution.error.message }}\nExecution: {{ $json.execution.url }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "b7d5a792-77e7-4689-894a-49896023343c",
+      "name": "Send Failure Alert",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        224,
+        0
+      ],
+      "webhookId": "ab869f1f-c192-4331-86ff-d1b2da6bb1b9",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "yvsV1EuNc4SXsS3w",
+          "name": "Gmail account 4"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send Failure Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "f80be956-9454-4755-afc7-016081cb71a7",
+  "meta": {
+    "instanceId": "55f05c06ad1cfec369b1ee5e23826261e170e4ff502372d530dcb14dea4ef6eb"
+  },
+  "nodeGroups": [],
+  "id": "XrL9GdR1py7fsTLn",
+  "tags": []
+}
