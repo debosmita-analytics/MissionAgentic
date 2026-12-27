@@ -1,0 +1,817 @@
+{
+  "name": "RAG_Ingestion_Simple_Novacart",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 2
+            }
+          ]
+        }
+      },
+      "id": "e78aa70c-6b15-4276-b838-550208e9b2aa",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -608,
+        576
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "returnAll": true,
+        "filter": {
+          "folderId": {
+            "__rl": true,
+            "value": "1aShwKztALvOBZiKbihOYuXy8OS3aZe4z",
+            "mode": "list",
+            "cachedResultName": "Internal Resources"
+          },
+          "whatToSearch": "files"
+        },
+        "options": {}
+      },
+      "id": "835c93d0-61f7-4b0f-9d63-9a7aef3c7dd0",
+      "name": "Search Files - Internal",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        0,
+        320
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "HKzBIBiplo9fQg8S",
+          "name": "Debo_Google Drive account 7"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "id": "63255cbc-b58d-4f00-bcba-07dea7ee67b4",
+      "name": "Download File - Internal",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        368,
+        320
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "HKzBIBiplo9fQg8S",
+          "name": "Debo_Google Drive account 7"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "v1",
+          "mode": "list",
+          "cachedResultName": "v1"
+        },
+        "options": {
+          "clearNamespace": true,
+          "pineconeNamespace": "novacart_internal_simple"
+        }
+      },
+      "id": "1eeefc33-e8a7-41b9-9b14-a1e0dbee751f",
+      "name": "Store in Pinecone - Internal",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.4,
+      "position": [
+        688,
+        320
+      ],
+      "credentials": {
+        "pineconeApi": {
+          "id": "l6OaXhiBcGltzhC8",
+          "name": "Debo_Pinecone Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "text-embedding-3-large",
+        "options": {
+          "dimensions": 1024
+        }
+      },
+      "id": "1e845dd9-f3fc-4269-a665-b9c61a6a3801",
+      "name": "Embeddings OpenAI (Internal)",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        624,
+        576
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "UB4pcaLJ7W36ROts",
+          "name": "Debo_Assgn_OpenAI account 13"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "textSplittingMode": "custom",
+        "options": {}
+      },
+      "id": "7ec61068-a871-4376-b6ee-c85ef6e32a5b",
+      "name": "Default Data Loader (Internal)",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        848,
+        576
+      ]
+    },
+    {
+      "parameters": {
+        "chunkSize": 3000,
+        "chunkOverlap": 200,
+        "options": {}
+      },
+      "id": "5139b70e-2062-43f3-a32a-e2a4e07949e4",
+      "name": "Recursive Character Text Splitter (Internal)",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        752
+      ]
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "1UjviOwp9lpUw7fEdOJcTeDDcqsC660kDUtTu1toTh_Q"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1UjviOwp9lpUw7fEdOJcTeDDcqsC660kDUtTu1toTh_Q/edit#gid=0"
+        },
+        "options": {}
+      },
+      "id": "66f840b6-9814-4ede-a2b1-e75a77af17c0",
+      "name": "Read Weekly Sales Sheet",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1104,
+        352
+      ],
+      "executeOnce": true,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "hvjvm7e3Kd1RZCbd",
+          "name": "Google Sheets account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const names = { 'NPX1': 'NovaPhone X1', 'NSH-PRO': 'NovaHome SmartHub Pro', 'NFA-WATCH': 'NovaFit Active Watch', 'NC-ESS': 'NovaCart Essentials Subscription' };\nconst abbr = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];\nconst full = ['January','February','March','April','May','June','July','August','September','October','November','December'];\nconst find = (o, re) => Object.keys(o).find(k => re.test(k));\nconst num = v => parseFloat(String(v == null ? '' : v).replace(/[^0-9.\\-]/g, '')) || 0;\nconst money = n => n.toFixed(2);\nconst out = [];\nconst groups = {};\nconst portfolio = {};\nitems.forEach((it, idx) => {\n  const r = it.json;\n  const skuKey = find(r, /sku|po?du?ct/i), wsKey = find(r, /week/i);\n  const uKey = find(r, /sold/i), vKey = find(r, /visit/i), cKey = find(r, /conver/i), pKey = find(r, /price/i), rKey = find(r, /revenue/i);\n  const sku = String(r[skuKey] == null ? '' : r[skuKey]).replace(/^SKU:\\s*/i, '').trim();\n  const name = names[sku] || sku;\n  const ws = String(r[wsKey] == null ? '' : r[wsKey]).trim();\n  const parts = ws.split(/[ ,\\/]+/);\n  const mi = abbr.indexOf((parts[0] || '').slice(0, 3).toLowerCase());\n  const year = parts[2] || '';\n  const monthLabel = mi >= 0 ? full[mi] + ' ' + year : 'Unknown';\n  const units = num(r[uKey]), visits = num(r[vKey]), rev = num(r[rKey]);\n  out.push({ json: { text: 'NovaCart weekly sales record | Product: ' + name + ' (' + sku + ') | Week start: ' + ws + ' (' + monthLabel + ') | Units sold: ' + units + ' | Visits: ' + visits + ' | Conversion: ' + (r[cKey] == null ? '' : r[cKey]) + ' | Unit price: ' + (r[pKey] == null ? '' : r[pKey]) + ' | Weekly revenue (USD): ' + money(rev) + ' | row_number: ' + (r.row_number || idx + 2) } });\n  if (mi < 0) return;\n  const key = sku + '|' + monthLabel;\n  const g = groups[key] = groups[key] || { sku, name, monthLabel, units: 0, visits: 0, rev: 0, weeks: [] };\n  g.units += units; g.visits += visits; g.rev += rev; g.weeks.push(ws);\n  const p = portfolio[monthLabel] = portfolio[monthLabel] || { units: 0, rev: 0, byProduct: {} };\n  p.units += units; p.rev += rev;\n  p.byProduct[name] = p.byProduct[name] || { rev: 0, units: 0, weeks: 0 };\n  p.byProduct[name].rev += rev; p.byProduct[name].units += units; p.byProduct[name].weeks += 1;\n});\nObject.values(groups).forEach(g => {\n  const n = g.weeks.length;\n  out.push({ json: { text: 'NovaCart MONTHLY SUMMARY | Product: ' + g.name + ' (' + g.sku + ') | Month: ' + g.monthLabel + ' | Weeks counted: ' + n + ' (week starts: ' + g.weeks.join('; ') + ') | Total units sold: ' + g.units + ' | Total visits: ' + g.visits + ' | Total revenue (USD): ' + money(g.rev) + ' | Average weekly revenue (USD): ' + money(g.rev / n) + ' | Average weekly units: ' + Math.round(g.units / n) + ' | Note: compare months using the weekly averages when the number of weeks differs.' } });\n});\nObject.keys(portfolio).forEach(m => {\n  const p = portfolio[m];\n  const lines = Object.keys(p.byProduct).map(k => k + ': revenue ' + money(p.byProduct[k].rev) + ', units ' + p.byProduct[k].units + ', weeks ' + p.byProduct[k].weeks).join(' ; ');\n  out.push({ json: { text: 'NovaCart PORTFOLIO SUMMARY | Month: ' + m + ' | Total units sold (all products): ' + p.units + ' | Total revenue (USD, all products): ' + money(p.rev) + ' | Per product: ' + lines } });\n});\nreturn out;\n"
+      },
+      "id": "dacb84de-cf6a-4ee7-8260-89ce123be86f",
+      "name": "Build Weekly and Monthly Rows",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1360,
+        352
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "v1",
+          "mode": "list",
+          "cachedResultName": "v1"
+        },
+        "options": {
+          "pineconeNamespace": "novacart_internal_simple"
+        }
+      },
+      "id": "d212974b-a181-400c-b05a-288630eb20a2",
+      "name": "Store in Pinecone - Weekly Sales",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.4,
+      "position": [
+        1664,
+        384
+      ],
+      "credentials": {
+        "pineconeApi": {
+          "id": "l6OaXhiBcGltzhC8",
+          "name": "Debo_Pinecone Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "text-embedding-3-large",
+        "options": {
+          "dimensions": 1024
+        }
+      },
+      "id": "962f243c-4ab7-4ddb-8d14-d69aad304ebb",
+      "name": "Embeddings OpenAI (Weekly Sales)",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1616,
+        624
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "UB4pcaLJ7W36ROts",
+          "name": "Debo_Assgn_OpenAI account 13"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.text }}",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "source",
+                "value": "weekly_sales_sheet"
+              }
+            ]
+          }
+        }
+      },
+      "id": "55b23b48-b287-449e-b289-213130bbb045",
+      "name": "Default Data Loader (Weekly Sales)",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        1904,
+        592
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{ json: { text: 'External namespace refresh marker. Not a source document. Refreshed ' + new Date().toISOString() } }];"
+      },
+      "id": "3b1f6c1e-5a52-4c0e-9d0a-7a1b2c3d4e03",
+      "name": "Build External Reset Marker",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -240,
+        848
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "v1",
+          "mode": "list",
+          "cachedResultName": "v1"
+        },
+        "options": {
+          "clearNamespace": true,
+          "pineconeNamespace": "novacart_external_simple"
+        }
+      },
+      "id": "3b1f6c1e-5a52-4c0e-9d0a-7a1b2c3d4e04",
+      "name": "Clear External Namespace",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.4,
+      "position": [
+        16,
+        896
+      ],
+      "credentials": {
+        "pineconeApi": {
+          "id": "l6OaXhiBcGltzhC8",
+          "name": "Debo_Pinecone Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "text-embedding-3-large",
+        "options": {
+          "dimensions": 1024
+        }
+      },
+      "id": "3b1f6c1e-5a52-4c0e-9d0a-7a1b2c3d4e01",
+      "name": "Embeddings OpenAI (External Reset)",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        32,
+        1216
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "UB4pcaLJ7W36ROts",
+          "name": "Debo_Assgn_OpenAI account 13"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.text }}",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "source",
+                "value": "namespace_reset_marker"
+              }
+            ]
+          }
+        }
+      },
+      "id": "3b1f6c1e-5a52-4c0e-9d0a-7a1b2c3d4e02",
+      "name": "Default Data Loader (External Reset)",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        304,
+        1200
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "returnAll": true,
+        "filter": {
+          "folderId": {
+            "__rl": true,
+            "value": "1TcGK8Qsote8hM3Igf1Yw-lc0eTftcgXS",
+            "mode": "list",
+            "cachedResultName": "External Resources"
+          },
+          "whatToSearch": "files"
+        },
+        "options": {}
+      },
+      "id": "801fd087-70b5-4bb0-a682-9d64a2e6b80f",
+      "name": "Search Files - External",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        384,
+        880
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "HKzBIBiplo9fQg8S",
+          "name": "Debo_Google Drive account 7"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "id": "d53cd71b-697a-4ce0-98d4-a9715f45a760",
+      "name": "Download File - External",
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        720,
+        880
+      ],
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "HKzBIBiplo9fQg8S",
+          "name": "Debo_Google Drive account 7"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "options": {}
+      },
+      "id": "4cd26388-e968-40bc-b8ac-0c6ec4557c86",
+      "name": "Extract PDF Text - External",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1.2,
+      "position": [
+        1040,
+        896
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1b2c3d4-0001-4000-8000-000000000001",
+              "name": "text",
+              "type": "string",
+              "value": "={{ ($json.text || '').replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+[.][A-Za-z]{2,}/g, '[email]') }}"
+            },
+            {
+              "id": "a1b2c3d4-0002-4000-8000-000000000002",
+              "name": "file_name",
+              "type": "string",
+              "value": "={{ $('Download File - External').item.json.name }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "becaab76-5bf0-4bdd-b789-939c58f3792a",
+      "name": "Redact Emails - External",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        1344,
+        896
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "v1",
+          "mode": "list",
+          "cachedResultName": "v1"
+        },
+        "options": {
+          "pineconeNamespace": "novacart_external_simple"
+        }
+      },
+      "id": "21110d50-22a4-4db2-ba9c-e1eeb7fa6433",
+      "name": "Store in Pinecone - External",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.4,
+      "position": [
+        1728,
+        832
+      ],
+      "credentials": {
+        "pineconeApi": {
+          "id": "l6OaXhiBcGltzhC8",
+          "name": "Debo_Pinecone Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "text-embedding-3-large",
+        "options": {
+          "dimensions": 1024
+        }
+      },
+      "id": "fee59c9a-ef17-4884-a3fe-4187cdb0a444",
+      "name": "Embeddings OpenAI (External)",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1696,
+        1056
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "UB4pcaLJ7W36ROts",
+          "name": "Debo_Assgn_OpenAI account 13"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonMode": "expressionData",
+        "jsonData": "={{ $json.text }}",
+        "textSplittingMode": "custom",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "file_name",
+                "value": "={{ $json.file_name }}"
+              }
+            ]
+          }
+        }
+      },
+      "id": "6c772604-603f-41b1-8110-5e5104baa4cb",
+      "name": "Default Data Loader (External)",
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        1920,
+        992
+      ]
+    },
+    {
+      "parameters": {
+        "chunkSize": 500,
+        "chunkOverlap": 50,
+        "options": {}
+      },
+      "id": "e55441e0-b2ac-4336-8a12-4cbe5e6cff87",
+      "name": "Recursive Character Text Splitter (External)",
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        2048,
+        1168
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Search Files - Internal",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Build External Reset Marker",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Files - Internal": {
+      "main": [
+        [
+          {
+            "node": "Download File - Internal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download File - Internal": {
+      "main": [
+        [
+          {
+            "node": "Store in Pinecone - Internal",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Store in Pinecone - Internal": {
+      "main": [
+        [
+          {
+            "node": "Read Weekly Sales Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI (Internal)": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Store in Pinecone - Internal",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader (Internal)": {
+      "ai_document": [
+        [
+          {
+            "node": "Store in Pinecone - Internal",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter (Internal)": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader (Internal)",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Weekly Sales Sheet": {
+      "main": [
+        [
+          {
+            "node": "Build Weekly and Monthly Rows",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Weekly and Monthly Rows": {
+      "main": [
+        [
+          {
+            "node": "Store in Pinecone - Weekly Sales",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI (Weekly Sales)": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Store in Pinecone - Weekly Sales",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader (Weekly Sales)": {
+      "ai_document": [
+        [
+          {
+            "node": "Store in Pinecone - Weekly Sales",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build External Reset Marker": {
+      "main": [
+        [
+          {
+            "node": "Clear External Namespace",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Clear External Namespace": {
+      "main": [
+        [
+          {
+            "node": "Search Files - External",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI (External Reset)": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Clear External Namespace",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader (External Reset)": {
+      "ai_document": [
+        [
+          {
+            "node": "Clear External Namespace",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search Files - External": {
+      "main": [
+        [
+          {
+            "node": "Download File - External",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download File - External": {
+      "main": [
+        [
+          {
+            "node": "Extract PDF Text - External",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract PDF Text - External": {
+      "main": [
+        [
+          {
+            "node": "Redact Emails - External",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redact Emails - External": {
+      "main": [
+        [
+          {
+            "node": "Store in Pinecone - External",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI (External)": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Store in Pinecone - External",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader (External)": {
+      "ai_document": [
+        [
+          {
+            "node": "Store in Pinecone - External",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter (External)": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader (External)",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ac6f3025-a4a6-4fd1-ac45-570d18001553",
+  "meta": {
+    "instanceId": "55f05c06ad1cfec369b1ee5e23826261e170e4ff502372d530dcb14dea4ef6eb"
+  },
+  "nodeGroups": [],
+  "id": "iHmsAUZRvkkSNNaj",
+  "tags": []
+}

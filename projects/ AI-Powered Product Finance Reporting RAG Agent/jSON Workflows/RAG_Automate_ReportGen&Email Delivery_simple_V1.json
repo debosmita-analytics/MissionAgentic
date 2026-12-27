@@ -1,0 +1,905 @@
+{
+  "name": "RAG_Automate_ReportGen&Email Delivery_simple_V1",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "NovaCart Monthly Financial Standing Report",
+        "formDescription": "Pick the reporting month and the month to compare it with. Data is available from January 2023 to December 2025.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Reporting month",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "January 2023"
+                  },
+                  {
+                    "option": "February 2023"
+                  },
+                  {
+                    "option": "March 2023"
+                  },
+                  {
+                    "option": "April 2023"
+                  },
+                  {
+                    "option": "May 2023"
+                  },
+                  {
+                    "option": "June 2023"
+                  },
+                  {
+                    "option": "July 2023"
+                  },
+                  {
+                    "option": "August 2023"
+                  },
+                  {
+                    "option": "September 2023"
+                  },
+                  {
+                    "option": "October 2023"
+                  },
+                  {
+                    "option": "November 2023"
+                  },
+                  {
+                    "option": "December 2023"
+                  },
+                  {
+                    "option": "January 2024"
+                  },
+                  {
+                    "option": "February 2024"
+                  },
+                  {
+                    "option": "March 2024"
+                  },
+                  {
+                    "option": "April 2024"
+                  },
+                  {
+                    "option": "May 2024"
+                  },
+                  {
+                    "option": "June 2024"
+                  },
+                  {
+                    "option": "July 2024"
+                  },
+                  {
+                    "option": "August 2024"
+                  },
+                  {
+                    "option": "September 2024"
+                  },
+                  {
+                    "option": "October 2024"
+                  },
+                  {
+                    "option": "November 2024"
+                  },
+                  {
+                    "option": "December 2024"
+                  },
+                  {
+                    "option": "January 2025"
+                  },
+                  {
+                    "option": "February 2025"
+                  },
+                  {
+                    "option": "March 2025"
+                  },
+                  {
+                    "option": "April 2025"
+                  },
+                  {
+                    "option": "May 2025"
+                  },
+                  {
+                    "option": "June 2025"
+                  },
+                  {
+                    "option": "July 2025"
+                  },
+                  {
+                    "option": "August 2025"
+                  },
+                  {
+                    "option": "September 2025"
+                  },
+                  {
+                    "option": "October 2025"
+                  },
+                  {
+                    "option": "November 2025"
+                  },
+                  {
+                    "option": "December 2025"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Comparison month",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "January 2023"
+                  },
+                  {
+                    "option": "February 2023"
+                  },
+                  {
+                    "option": "March 2023"
+                  },
+                  {
+                    "option": "April 2023"
+                  },
+                  {
+                    "option": "May 2023"
+                  },
+                  {
+                    "option": "June 2023"
+                  },
+                  {
+                    "option": "July 2023"
+                  },
+                  {
+                    "option": "August 2023"
+                  },
+                  {
+                    "option": "September 2023"
+                  },
+                  {
+                    "option": "October 2023"
+                  },
+                  {
+                    "option": "November 2023"
+                  },
+                  {
+                    "option": "December 2023"
+                  },
+                  {
+                    "option": "January 2024"
+                  },
+                  {
+                    "option": "February 2024"
+                  },
+                  {
+                    "option": "March 2024"
+                  },
+                  {
+                    "option": "April 2024"
+                  },
+                  {
+                    "option": "May 2024"
+                  },
+                  {
+                    "option": "June 2024"
+                  },
+                  {
+                    "option": "July 2024"
+                  },
+                  {
+                    "option": "August 2024"
+                  },
+                  {
+                    "option": "September 2024"
+                  },
+                  {
+                    "option": "October 2024"
+                  },
+                  {
+                    "option": "November 2024"
+                  },
+                  {
+                    "option": "December 2024"
+                  },
+                  {
+                    "option": "January 2025"
+                  },
+                  {
+                    "option": "February 2025"
+                  },
+                  {
+                    "option": "March 2025"
+                  },
+                  {
+                    "option": "April 2025"
+                  },
+                  {
+                    "option": "May 2025"
+                  },
+                  {
+                    "option": "June 2025"
+                  },
+                  {
+                    "option": "July 2025"
+                  },
+                  {
+                    "option": "August 2025"
+                  },
+                  {
+                    "option": "September 2025"
+                  },
+                  {
+                    "option": "October 2025"
+                  },
+                  {
+                    "option": "November 2025"
+                  },
+                  {
+                    "option": "December 2025"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "5ab27bb4-d202-4751-af8b-1e4b4e388a2a",
+      "name": "Report Request Form",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        112
+      ],
+      "webhookId": "558ba644-3313-4ca4-9716-fb27bd2560f1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1000000-0000-4000-8000-000000000001",
+              "name": "Reporting month",
+              "type": "string",
+              "value": "={{ $json['Reporting month'] || $now.minus({ months: 1 }).toFormat('MMMM yyyy') }}"
+            },
+            {
+              "id": "a1000000-0000-4000-8000-000000000002",
+              "name": "Comparison month",
+              "type": "string",
+              "value": "={{ $json['Comparison month'] || $now.minus({ months: 2 }).toFormat('MMMM yyyy') }}"
+            },
+            {
+              "id": "47f1224c-4379-4a88-a870-b795961f8b92",
+              "name": "",
+              "value": "",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "8aa6948f-b375-4cde-9c80-9506d4118da0",
+      "name": "Set Months",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        224,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Generate the report now. Run date: {{ $now.toFormat('dd MMMM yyyy') }}. The reporting month is {{ $json['Reporting month'] }} and the comparison month is {{ $json['Comparison month'] }} (month-over-month, USD). Reporting month covers {{ DateTime.fromFormat($json['Reporting month'], 'MMMM yyyy').startOf('month').toFormat('yyyy-MM-dd') }} to {{ DateTime.fromFormat($json['Reporting month'], 'MMMM yyyy').endOf('month').toFormat('yyyy-MM-dd') }}; comparison month covers {{ DateTime.fromFormat($json['Comparison month'], 'MMMM yyyy').startOf('month').toFormat('yyyy-MM-dd') }} to {{ DateTime.fromFormat($json['Comparison month'], 'MMMM yyyy').endOf('month').toFormat('yyyy-MM-dd') }}. Use exactly these two months.",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "Generate NovaCart's Monthly Financial Standing Report for the REPORTING MONTH given in the user message, compared with the COMPARISON MONTH given there (month-over-month). Use only those two months. Report in USD.\n\nSKUs in scope: NPX1 (NovaPhone X1), NSH-PRO, NFA-WATCH and NC-ESS.\n\nHow to retrieve internal data:\n1. Call novacart_internal_finance separately for EACH SKU and EACH month (for example \"NC-ESS weekly sales <reporting month and year>\" and \"NC-ESS weekly sales <comparison month and year>\"), plus monthly summary queries per month. The data holds weekly rows (week start, units, visits, conversion rate, unit price, revenue) and monthly summaries.\n2. A month's figures are the weeks whose week-start date falls in that month. State the weeks used.\n3. Mark a SKU unavailable (skus_unavailable) ONLY after searching for it for both months and finding nothing. Never assume a SKU is missing.\n4. Never invent figures. Only use numbers returned by the tools.\n5. Attribute a weekly row to a SKU only when that SKU name or code is in the same retrieved chunk. Months can have 4 or 5 week-starts: always state the number of weeks used for each month and, when they differ, also give per-week averages so the comparison is like-for-like.\n6. The data has no cost or profit figures: say margin and profitability are not available instead of estimating.\n\nExternal data: call Novacart_External_Finance for market context (industry trends, competitors, benchmarks). Keep it separate from internal figures.\n\nReport content:\n- sku_performance: one row per available SKU with revenue, units, site visits and weighted conversion rate (total units / total visits) for both months and the percentage change.\n- executive_summary: lead with the headline figures and direction of change.\n- internal_performance and key_drivers: explain the changes using the figures (visits vs conversion vs price).\n- external_market, comparison (internal vs market), risks_and_recommendations.\n- sources: name every document used. Every entry in figures needs a source.\n- executive_findings: exactly 3 findings. Each has a short headline sentence and a detail with figures (performance, price or conversion, and market context).\n- kpis: exactly 6 tiles in this order: Total revenue (all available SKUs), Month-over-month revenue growth, Total units sold, Aggregate conversion rate (total units / total visits), Top-performing product, Highest product revenue contribution (share of total). Each has label, value and a short note with the comparison month figure. Use Not determinable only if data is truly missing.\n- revenue_bridge: split the total revenue change into the part from fewer or more units and the part from realized revenue per unit.\n- market_by_category: one entry per product category (smartphones, smart home, wearables, subscriptions) with market trend, consumer or competitive context, potential impact on NovaCart and the source (publisher, title, date). Use only what Novacart_External_Finance returns.\n- internal_vs_external: one row per category comparing NovaCart's internal result with the external trend, the business implication and the comparability limits.\n- risks_opportunities: 3 to 5 items, each marked Risk or Opportunity, with a title and detail.\n- action_plan: 3 to 5 actions with rationale, priority, suggested owner, timeframe and success KPI.\n- data_quality: plain text on data coverage, weeks used, duplicates or conflicts, and what is not reported.\n- missing_data: list anything you could not find."
+        }
+      },
+      "id": "d7219daa-026d-4125-b846-7620b9267b89",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        736,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-6-luna",
+        "options": {}
+      },
+      "id": "af2bdeef-cde4-4d0a-854e-53155179cf10",
+      "name": "OpenRouter Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        448,
+        432
+      ],
+      "credentials": {
+        "openRouterApi": {
+          "id": "WhC5bXbdsl7CVyOq",
+          "name": "Debo_OpenRouter account 7"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Retrieves NovaCart INTERNAL financial data: monthly and yearly revenue, product-level sales, growth or decline (MoM, YoY), margins, profitability, and targets vs actuals. Call this tool for every report, and make several searches with different queries: one for overall revenue and profitability for the reporting month, one for product-level sales and performance, and one for targets and YoY comparison. Include the month and year in each query, for example \"March 2025 revenue\" or \"March 2025 product sales by product\". The data holds weekly rows (\"NovaCart weekly sales record | row_number | Product/SKU | Week Start | Units Sold | Visits | Conversion | Unit Price | Weekly Revenue\"), MONTHLY summary rows and PORTFOLIO SUMMARY rows. It has no cost or profit data. Always pass a plain text search string.",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "v1",
+          "mode": "list",
+          "cachedResultName": "v1"
+        },
+        "topK": 30,
+        "useReranker": true,
+        "options": {
+          "pineconeNamespace": "novacart_internal_simple"
+        }
+      },
+      "id": "62811d6b-a76e-4f02-bcf1-c1ed7ba95f9d",
+      "name": "novacart_internal_finance",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.4,
+      "position": [
+        576,
+        432
+      ],
+      "credentials": {
+        "pineconeApi": {
+          "id": "l6OaXhiBcGltzhC8",
+          "name": "Debo_Pinecone Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "text-embedding-3-large",
+        "options": {
+          "dimensions": 1024
+        }
+      },
+      "id": "1e7c321f-10cb-4b2e-9ff1-4cb168d7a678",
+      "name": "Embeddings OpenAI",
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        640,
+        656
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "UB4pcaLJ7W36ROts",
+          "name": "Debo_Assgn_OpenAI account 13"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "topN": 12
+      },
+      "id": "a1111111-0000-4000-8000-000000000001",
+      "name": "Reranker Cohere",
+      "type": "@n8n/n8n-nodes-langchain.rerankerCohere",
+      "typeVersion": 1,
+      "position": [
+        816,
+        656
+      ],
+      "credentials": {
+        "cohereApi": {
+          "id": "PjOSj10KRnnUaws6",
+          "name": "Debo_Cohere account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Retrieves external market intelligence for NovaCart: e-commerce industry trends, competitor performance, market benchmarks, consumer demand and economic conditions from external sources. Use this for market context and comparison. Do not use it for NovaCart's internal revenue, costs or profit.\n",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "v1",
+          "mode": "list",
+          "cachedResultName": "v1"
+        },
+        "topK": 20,
+        "useReranker": true,
+        "options": {
+          "pineconeNamespace": "novacart_external_simple"
+        }
+      },
+      "id": "9647c66d-ab01-43bb-a37c-5cfbc6e5c28a",
+      "name": "Novacart_External_Finance",
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.4,
+      "position": [
+        848,
+        448
+      ],
+      "credentials": {
+        "pineconeApi": {
+          "id": "l6OaXhiBcGltzhC8",
+          "name": "Debo_Pinecone Key"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "topN": 5
+      },
+      "id": "a1111111-0000-4000-8000-000000000002",
+      "name": "Reranker Cohere1",
+      "type": "@n8n/n8n-nodes-langchain.rerankerCohere",
+      "typeVersion": 1,
+      "position": [
+        976,
+        640
+      ],
+      "credentials": {
+        "cohereApi": {
+          "id": "PjOSj10KRnnUaws6",
+          "name": "Debo_Cohere account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"reporting_month\": \"Month YYYY (exactly as requested)\",\n  \"comparison_month\": \"Month YYYY (exactly as requested)\",\n  \"skus_covered\": [\"SKU\"],\n  \"skus_unavailable\": [\"SKU name - reason\"],\n  \"executive_summary\": \"text\",\n  \"internal_performance\": \"text\",\n  \"sku_performance\": [{ \"sku\": \"SKU\", \"reporting_month_revenue\": \"text\", \"comparison_month_revenue\": \"text\", \"revenue_change_pct\": \"text\", \"reporting_month_units\": \"text\", \"comparison_month_units\": \"text\", \"units_change_pct\": \"text\", \"reporting_month_visits\": \"text\", \"comparison_month_visits\": \"text\", \"visits_change_pct\": \"text\", \"reporting_month_conversion_pct\": \"text\", \"comparison_month_conversion_pct\": \"text\", \"weeks_used\": \"week-start dates used\", \"source\": \"doc name\" }],\n  \"key_drivers\": \"text\",\n  \"revenue_bridge\": \"text: how much of the revenue change is volume vs realized price per unit\",\n  \"executive_findings\": [{ \"headline\": \"short bold lead sentence\", \"detail\": \"supporting sentences with figures\" }],\n  \"kpis\": [{ \"label\": \"Total revenue\", \"value\": \"$0\", \"note\": \"comparison and change\" }],\n  \"market_by_category\": [{ \"category\": \"Smartphones\", \"trend\": \"text\", \"context\": \"text\", \"impact\": \"text\", \"source\": \"publisher, title, date\" }],\n  \"internal_vs_external\": [{ \"segment\": \"text\", \"internal\": \"text\", \"external\": \"text\", \"implication\": \"text\", \"limitation\": \"text\" }],\n  \"risks_opportunities\": [{ \"type\": \"Risk or Opportunity\", \"title\": \"text\", \"detail\": \"text\" }],\n  \"action_plan\": [{ \"action\": \"text\", \"rationale\": \"text\", \"priority\": \"High/Medium/Low\", \"owner\": \"text\", \"timeframe\": \"text\", \"kpi\": \"text\" }],\n  \"data_quality\": \"text\",\n  \"external_market\": \"text\",\n  \"comparison\": \"text\",\n  \"risks_and_recommendations\": \"text\",\n  \"sources\": [\"source 1\"],\n  \"missing_data\": [\"item 1\"],\n  \"figures\": [{ \"metric\": \"Revenue\", \"value\": \"100000\", \"source\": \"doc name\" }]\n}\n"
+      },
+      "id": "59b1e769-4435-422d-89df-e3c9e3ce3f73",
+      "name": "Structured Output Parser",
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        1152,
+        432
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $input.first().json.output || {};\nconst form = $('Set Months').first().json;\nconst expected = form['Reporting month'];\nconst comparison = form['Comparison month'];\nconst required = ['executive_summary', 'internal_performance', 'external_market', 'comparison', 'sources', 'sku_performance', 'risks_and_recommendations', 'executive_findings', 'kpis', 'market_by_category', 'action_plan'];\nconst errors = [];\n\nif (!String(r.reporting_month || '').toLowerCase().includes(expected.toLowerCase())) errors.push('Wrong reporting month');\nif (!r.internal_performance || r.internal_performance.length < 50) errors.push('Internal data missing');\nif (!r.external_market || r.external_market.length < 50) errors.push('External sources missing');\nif (!String(r.comparison_month || '').toLowerCase().includes(String(comparison).toLowerCase())) errors.push('Wrong comparison month');\nif (expected === comparison) errors.push('Reporting and comparison month are the same');\nif ((r.sku_performance || []).some(x => !x.source || !x.reporting_month_revenue || !x.comparison_month_revenue)) errors.push('SKU rows incomplete');\nif (!r.sources || !r.sources.length) errors.push('No source references');\nif ((r.figures || []).some(f => !f.source)) errors.push('Figures without source');\nrequired.forEach(k => {\n  if (!r[k] || (Array.isArray(r[k]) && !r[k].length)) errors.push('Missing section: ' + k);\n});\n\nreturn [{ json: { ...r, valid: errors.length === 0, errors } }];\n"
+      },
+      "id": "d895e40c-39fd-405b-b36d-44fcf6e66f9d",
+      "name": "Validate Report",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1360,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "3cff67bc-4254-4c67-82bd-4ae1e3441a04",
+              "leftValue": "={{ $json.valid }}",
+              "rightValue": false,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "759ea5fc-f026-47c6-b164-3ccbedc6b16a",
+      "name": "If",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1584,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const r = $input.first().json;\nconst esc = s => String(s == null ? '' : s).split('&').join('&amp;').split('<').join('&lt;').split('>').join('&gt;');\nconst num = s => { const n = parseFloat(String(s == null ? '' : s).replace(/[^0-9.-]/g, '')); return isNaN(n) ? 0 : n; };\nconst usd = s => { const t = String(s == null ? '' : s); return t.startsWith('$') || t === '' ? t : '$' + t; };\nconst pct = s => { const t = String(s == null ? '' : s); return t.endsWith('%') || t === '' ? t : t + '%'; };\nconst cap = t => { const x = String(t == null ? '' : t); return x.charAt(0).toUpperCase() + x.slice(1); };\nconst arr = v => Array.isArray(v) ? v : [];\nconst NAVY = '#0b2545';\nconst th = 'background:' + NAVY + ';color:#ffffff;padding:8px;text-align:left;font-size:12px;';\nconst td = 'padding:8px;border-bottom:1px solid #e3e8ef;font-size:12px;vertical-align:top;';\nconst h2 = t => '<h2 style=\"color:' + NAVY + ';font-size:18px;border-bottom:2px solid ' + NAVY + ';padding-bottom:4px;margin:28px 0 10px;\">' + esc(t) + '</h2>';\nconst p = t => '<p style=\"font-size:13px;line-height:1.55;margin:6px 0;\">' + esc(t) + '</p>';\nconst trend = s => String(s).trim().startsWith('-') ? '#b42318' : '#067647';\nlet h = '<div style=\"font-family:Arial,Helvetica,sans-serif;color:#1f2937;max-width:820px;margin:0 auto;\">';\nh += '<div style=\"background:' + NAVY + ';color:#ffffff;padding:20px 24px;\"><div style=\"font-size:11px;letter-spacing:2px;\">NOVACART / FINANCE &amp; MARKET INTELLIGENCE</div><div style=\"font-size:24px;font-weight:bold;margin-top:6px;\">Monthly Financial Standing Report</div><div style=\"font-size:13px;margin-top:6px;\">Reporting period: ' + esc(r.reporting_month) + ' | Comparison: ' + esc(r.comparison_month) + ' | Currency: USD</div></div>';\nconst unavailable = arr(r.skus_unavailable);\nif (unavailable.length) {\n  h += '<div style=\"background:#fef3f2;border:1px solid #b42318;color:#b42318;padding:10px 14px;margin-top:12px;font-size:13px;\"><b>INCOMPLETE REPORT - DATA GAPS.</b> Unavailable: ' + esc(unavailable.join('; ')) + '</div>';\n} else {\n  h += '<div style=\"background:#ecfdf3;border:1px solid #067647;color:#067647;padding:10px 14px;margin-top:12px;font-size:13px;\"><b>Coverage:</b> ' + esc(arr(r.skus_covered).join(', ')) + '</div>';\n}\nh += h2('1. Executive Summary');\nconst findings = arr(r.executive_findings);\nif (findings.length) {\n  findings.forEach((f, i) => { h += '<table style=\"width:100%;border-collapse:collapse;margin:6px 0;\"><tr><td style=\"width:34px;background:' + NAVY + ';color:#ffffff;text-align:center;font-weight:bold;font-size:14px;\">' + (i + 1) + '</td><td style=\"padding:8px 12px;background:#f3f6fb;font-size:13px;line-height:1.5;\"><b>' + esc(f.headline) + '</b> ' + esc(f.detail) + '</td></tr></table>'; });\n} else {\n  h += p(r.executive_summary);\n}\nconst kpis = arr(r.kpis);\nif (kpis.length) {\n  h += h2('2. Financial KPI Dashboard');\n  h += '<table style=\"width:100%;border-collapse:separate;border-spacing:8px;\"><tr>';\n  kpis.forEach((k, i) => {\n    if (i > 0 && i % 3 === 0) h += '</tr><tr>';\n    h += '<td style=\"width:33%;background:#f3f6fb;border-left:4px solid ' + NAVY + ';padding:10px;vertical-align:top;\"><div style=\"font-size:10px;letter-spacing:1px;color:#475467;\">' + esc(String(k.label).toUpperCase()) + '</div><div style=\"font-size:20px;font-weight:bold;color:' + NAVY + ';margin:4px 0;\">' + esc(k.value) + '</div><div style=\"font-size:11px;color:#475467;\">' + esc(k.note) + '</div></td>';\n  });\n  h += '</tr></table>';\n}\nconst skus = arr(r.sku_performance);\nh += h2('3. Product Performance');\nh += '<table style=\"width:100%;border-collapse:collapse;\"><tr><th style=\"' + th + '\">Product</th><th style=\"' + th + '\">' + esc(r.comparison_month) + ' revenue</th><th style=\"' + th + '\">' + esc(r.reporting_month) + ' revenue</th><th style=\"' + th + '\">Growth</th><th style=\"' + th + '\">Units</th><th style=\"' + th + '\">Units chg</th><th style=\"' + th + '\">Conv.</th><th style=\"' + th + '\">Weeks used</th></tr>';\nskus.forEach(x => { h += '<tr><td style=\"' + td + 'font-weight:bold;\">' + esc(x.sku) + '</td><td style=\"' + td + '\">' + esc(usd(x.comparison_month_revenue)) + '</td><td style=\"' + td + '\">' + esc(usd(x.reporting_month_revenue)) + '</td><td style=\"' + td + 'font-weight:bold;color:' + trend(x.revenue_change_pct) + ';\">' + esc(pct(x.revenue_change_pct)) + '</td><td style=\"' + td + '\">' + esc(x.reporting_month_units) + ' (prev ' + esc(x.comparison_month_units) + ')</td><td style=\"' + td + 'color:' + trend(x.units_change_pct) + ';\">' + esc(pct(x.units_change_pct)) + '</td><td style=\"' + td + '\">' + esc(pct(x.reporting_month_conversion_pct)) + ' (prev ' + esc(pct(x.comparison_month_conversion_pct)) + ')</td><td style=\"' + td + 'font-size:11px;\">' + esc(x.weeks_used) + '</td></tr>'; });\nh += '</table>';\nh += h2('4. Revenue Visualization');\nh += p('Within each product, bar lengths are proportional to the larger of the two months.');\nskus.forEach(x => {\n  const maxRev = Math.max(1, num(x.reporting_month_revenue), num(x.comparison_month_revenue));\n  const w1 = Math.max(1, Math.round(num(x.comparison_month_revenue) / maxRev * 100));\n  const w2 = Math.max(1, Math.round(num(x.reporting_month_revenue) / maxRev * 100));\n  h += '<div style=\"margin:10px 0;font-size:12px;\"><b>' + esc(x.sku) + '</b> <span style=\"color:' + trend(x.revenue_change_pct) + ';\">' + esc(pct(x.revenue_change_pct)) + '</span>';\n  h += '<div style=\"margin-top:3px;\"><div style=\"background:#98a2b3;height:14px;width:' + w1 + '%;\"></div><span style=\"font-size:11px;\">' + esc(r.comparison_month) + ' ' + esc(usd(x.comparison_month_revenue)) + '</span></div>';\n  h += '<div style=\"margin-top:3px;\"><div style=\"background:' + NAVY + ';height:14px;width:' + w2 + '%;\"></div><span style=\"font-size:11px;\">' + esc(r.reporting_month) + ' ' + esc(usd(x.reporting_month_revenue)) + '</span></div></div>';\n});\nh += h2('5. Key Performance Drivers');\nh += p(r.internal_performance);\nh += p(r.key_drivers);\nif (r.revenue_bridge) h += p('Revenue bridge: ' + r.revenue_bridge);\nconst mkt = arr(r.market_by_category);\nh += h2('6. External Market Intelligence');\nif (mkt.length) {\n  mkt.forEach(m => { h += '<div style=\"background:#f3f6fb;padding:10px 14px;margin:8px 0;font-size:13px;line-height:1.5;\"><b style=\"color:' + NAVY + ';font-size:14px;\">' + esc(cap(m.category)) + '</b><br><b>Market trend:</b> ' + esc(m.trend) + '<br><b>Consumer / competitive context:</b> ' + esc(m.context) + '<br><b>Potential impact on NovaCart:</b> ' + esc(m.impact) + '<br><i style=\"font-size:11px;color:#475467;\">Source: ' + esc(m.source) + '</i></div>'; });\n} else {\n  h += p(r.external_market);\n}\nconst ive = arr(r.internal_vs_external);\nh += h2('7. Internal vs External Performance');\nif (ive.length) {\n  h += '<table style=\"width:100%;border-collapse:collapse;\"><tr><th style=\"' + th + '\">Segment</th><th style=\"' + th + '\">Internal performance</th><th style=\"' + th + '\">External trend</th><th style=\"' + th + '\">Business implication</th><th style=\"' + th + '\">Comparability limits</th></tr>';\n  ive.forEach(x => { h += '<tr><td style=\"' + td + 'font-weight:bold;\">' + esc(cap(x.segment)) + '</td><td style=\"' + td + '\">' + esc(x.internal) + '</td><td style=\"' + td + '\">' + esc(x.external) + '</td><td style=\"' + td + '\">' + esc(x.implication) + '</td><td style=\"' + td + '\">' + esc(x.limitation) + '</td></tr>'; });\n  h += '</table>';\n}\nh += p(r.comparison);\nconst ro = arr(r.risks_opportunities);\nh += h2('8. Risks and Opportunities');\nif (ro.length) {\n  ro.forEach(x => { const risk = String(x.type).toUpperCase().includes('RISK'); h += '<div style=\"border-left:4px solid ' + (risk ? '#b42318' : '#067647') + ';background:' + (risk ? '#fef3f2' : '#ecfdf3') + ';padding:8px 12px;margin:8px 0;font-size:13px;line-height:1.5;\"><b>' + esc(String(x.type).toUpperCase()) + ' - ' + esc(x.title) + '</b><br>' + esc(x.detail) + '</div>'; });\n} else {\n  h += p(r.risks_and_recommendations);\n}\nconst ap = arr(r.action_plan);\nif (ap.length) {\n  h += h2('9. Management Action Plan');\n  h += '<table style=\"width:100%;border-collapse:collapse;\"><tr><th style=\"' + th + '\">Action</th><th style=\"' + th + '\">Rationale</th><th style=\"' + th + '\">Priority</th><th style=\"' + th + '\">Suggested owner</th><th style=\"' + th + '\">Timeframe</th><th style=\"' + th + '\">Success KPI</th></tr>';\n  ap.forEach(x => { h += '<tr><td style=\"' + td + '\">' + esc(x.action) + '</td><td style=\"' + td + '\">' + esc(x.rationale) + '</td><td style=\"' + td + 'font-weight:bold;\">' + esc(x.priority) + '</td><td style=\"' + td + '\">' + esc(x.owner) + '</td><td style=\"' + td + '\">' + esc(x.timeframe) + '</td><td style=\"' + td + '\">' + esc(x.kpi) + '</td></tr>'; });\n  h += '</table>';\n}\nh += h2('10. Data Quality and Limitations');\nif (r.data_quality) h += p(r.data_quality);\nconst md = arr(r.missing_data);\nif (md.length) h += '<ul style=\"font-size:13px;line-height:1.5;\">' + md.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';\nh += h2('11. Source References');\nh += '<ul style=\"font-size:12px;line-height:1.5;\">' + arr(r.sources).map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';\nh += '<div style=\"font-size:11px;color:#475467;border-top:1px solid #e3e8ef;margin-top:20px;padding-top:8px;\">NovaCart | Executive financial dashboard | ' + esc(r.reporting_month) + '. All internal amounts are USD.</div></div>';\nreturn [{ json: { ...r, html: h } }];\n"
+      },
+      "id": "062b2cf3-c8ad-4c69-9b13-17a72d51c039",
+      "name": "Build Report HTML",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1808,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "sendAndWait",
+        "sendTo": "dasdebosmita2024@gmail.com",
+        "subject": "=Approval needed: NovaCart Monthly Financial Report – {{ $json.reporting_month }}",
+        "message": "=Please review the draft report below.\n\nEXECUTIVE SUMMARY\n{{ $json.executive_summary }}\n\nINTERNAL PERFORMANCE\n{{ $json.internal_performance }}\n\nEXTERNAL MARKET\n{{ $json.external_market }}\n\nSKU FIGURES ({{ $json.reporting_month }} vs {{ $json.comparison_month }})\n{{ ($json.sku_performance || []).map(x => x.sku + ': revenue $' + x.reporting_month_revenue + ' vs $' + x.comparison_month_revenue + ' (' + x.revenue_change_pct + '%), units ' + x.reporting_month_units + ' vs ' + x.comparison_month_units + ', visits ' + x.reporting_month_visits + ' vs ' + x.comparison_month_visits + ', conv ' + x.reporting_month_conversion_pct + '% vs ' + x.comparison_month_conversion_pct + '%').join('\\n') }}\n\nKEY DRIVERS\n{{ $json.key_drivers }}\n\nCOMPARISON\n{{ $json.comparison }}\n\nRISKS AND RECOMMENDATIONS\n{{ $json.risks_and_recommendations }}\n\nSOURCES\n{{ $json.sources.join('\\n') }}\n\nMISSING DATA\n{{ $json.missing_data.join(', ') || 'None' }}\n",
+        "approvalOptions": {
+          "values": {
+            "approvalType": "double",
+            "approveLabel": "=“Approve & Send” ",
+            "disapproveLabel": "\"Reject\""
+          }
+        },
+        "options": {
+          "limitWaitTime": {
+            "values": {
+              "resumeAmount": 2,
+              "resumeUnit": "days"
+            }
+          }
+        }
+      },
+      "id": "b5b52981-f2d9-4bff-9178-18962f8c7ebd",
+      "name": "Reviewer Approval",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2032,
+        112
+      ],
+      "webhookId": "b9201981-831e-4bd4-8194-151860697c0e",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "yvsV1EuNc4SXsS3w",
+          "name": "Gmail account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "c95f42a6-fa4e-4527-977a-b534f03bb200",
+              "leftValue": "={{ $json.data.approved }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b64ab7ff-cdbb-443b-901f-953f0636358e",
+      "name": "Approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        2256,
+        112
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "dasdebosmita2024@gmail.com",
+        "subject": "=NovaCart Monthly Financial Report – {{ $('Validate Report').item.json.reporting_month }}",
+        "message": "={{ $('Build Report HTML').item.json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "e8e5aa9b-ae8a-4681-b52e-904bfd335581",
+      "name": "Send to Stakeholder",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2480,
+        16
+      ],
+      "webhookId": "2a01a53d-fc5b-4566-9e69-292ae8e0bc45",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "yvsV1EuNc4SXsS3w",
+          "name": "Gmail account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "dasdebosmita2024@gmail.com",
+        "subject": "=Monthly report rejected: {{ $('Validate Report').item.json.reporting_month }}",
+        "emailType": "text",
+        "message": "=The NovaCart Monthly Financial Standing Report for {{ $('Validate Report').item.json.reporting_month }} was reviewed and REJECTED (or not approved).  The report was NOT sent to stakeholders.  Next steps: - Review the draft and the data sources. - Re-run the workflow after the data or report has been corrected.  Report summary for reference: {{ $('Validate Report').item.json.executive_summary }}  Missing data noted by the agent: {{ $('Validate Report').item.json.missing_data.join(', ') || 'None' }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "605ffb22-e940-454c-9440-c716c23076e8",
+      "name": "Rejection Notice",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        2480,
+        208
+      ],
+      "webhookId": "ce5d038b-ad2c-411c-a427-05b4d3548ade",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "yvsV1EuNc4SXsS3w",
+          "name": "Gmail account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "dasdebosmita2024@gmail.com",
+        "subject": "Monthly report failed validation",
+        "emailType": "text",
+        "message": "=The NovaCart monthly report for {{ $json.reporting_month }} failed validation and was NOT sent to stakeholders.  Reasons: {{ $json.errors.join(', ') }}",
+        "options": {}
+      },
+      "id": "0a4f89ca-b976-49d9-8006-1429ec1e51ee",
+      "name": "Exception Notification",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1808,
+        304
+      ],
+      "webhookId": "8a893af2-092d-4da4-bb95-dacf4918c17c",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "yvsV1EuNc4SXsS3w",
+          "name": "Gmail account 4"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "months",
+              "triggerAtHour": 9
+            }
+          ]
+        }
+      },
+      "id": "f8e57e0b-b7c5-4fe1-8487-01ab720c0b80",
+      "name": "Monthly Schedule",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        304
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Report Request Form": {
+      "main": [
+        [
+          {
+            "node": "Set Months",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Months": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Validate Report",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "novacart_internal_finance": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI": {
+      "ai_embedding": [
+        [
+          {
+            "node": "novacart_internal_finance",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "Novacart_External_Finance",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reranker Cohere": {
+      "ai_reranker": [
+        [
+          {
+            "node": "novacart_internal_finance",
+            "type": "ai_reranker",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Novacart_External_Finance": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reranker Cohere1": {
+      "ai_reranker": [
+        [
+          {
+            "node": "Novacart_External_Finance",
+            "type": "ai_reranker",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Report": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Build Report HTML",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Exception Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Report HTML": {
+      "main": [
+        [
+          {
+            "node": "Reviewer Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reviewer Approval": {
+      "main": [
+        [
+          {
+            "node": "Approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Approved?": {
+      "main": [
+        [
+          {
+            "node": "Send to Stakeholder",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Rejection Notice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Monthly Schedule": {
+      "main": [
+        [
+          {
+            "node": "Set Months",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "errorWorkflow": "XrL9GdR1py7fsTLn"
+  },
+  "versionId": "bfb4e8c5-4a9a-427b-8a94-b9e4a6b3ac02",
+  "meta": {
+    "instanceId": "55f05c06ad1cfec369b1ee5e23826261e170e4ff502372d530dcb14dea4ef6eb"
+  },
+  "nodeGroups": [],
+  "id": "HQIaIWRq0NDd1ix6",
+  "tags": []
+}
