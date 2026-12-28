@@ -57,6 +57,22 @@ flowchart LR
 ![Ingestion workflow](docs/images/ingestion-workflow.png)
 Workflow Name : RAG_Ingestion_Simple_Novacart
 
+<img width="1812" height="630" alt="ingestion-workflow" src="https://github.com/user-attachments/assets/32b8f31e-b8cf-4981-97cc-45e964976d49" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 - **Internal documents:** downloaded from Google Drive, chunked and stored
 - **Weekly sales:** read from a Google Sheet and turned into weekly, monthly and portfolio records
 - **External reports:** published industry reports in PDF form; text is extracted, email addresses redacted, then chunked and stored
@@ -66,6 +82,29 @@ Workflow Name : RAG_Ingestion_Simple_Novacart
 ![Chat agent workflow](docs/images/chat-agent-workflow.png)
 Workflow Name :RAG_Query_Simple_Novacart (1)
 
+<img width="1594" height="629" alt="chat-agent-workflow" src="https://github.com/user-attachments/assets/7a474921-54f6-49ed-8a2b-073e7ed7c69e" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 A request such as *"Generate the report for November 2025 vs October 2025"* goes to an agent with two retrieval tools. It searches each product for both months, then the external research.
 
 Report sections: Executive Summary, Internal Performance, External Market, Comparison, Risks and Opportunities, Recommendations, Sources.
@@ -73,6 +112,42 @@ Report sections: Executive Summary, Internal Performance, External Market, Compa
 ### 3. Report generation and delivery
 ![Report delivery workflow](docs/images/report-delivery-workflow.png)
 Workflow Name : RAG_Automate_ReportGen&Email Delivery_simple_V1
+
+<img width="1669" height="610" alt="report-delivery-workflow" src="https://github.com/user-attachments/assets/28c488b6-9ca1-47d6-98c3-f27ed1632826" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 - **Trigger:** request form, or schedule on the 1st at 09:00 (Asia/Calcutta)
 - **Generate:** the agent returns a fixed JSON structure
@@ -82,6 +157,23 @@ Workflow Name : RAG_Automate_ReportGen&Email Delivery_simple_V1
 
 ### 4. Error alert
 ![Error alert workflow](docs/images/error-alert-workflow.png)
+
+<img width="1290" height="540" alt="error-alert-workflow" src="https://github.com/user-attachments/assets/3f41c762-8b99-4582-8f1e-0fd6cd0dfddc" />
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 Workflow Name : Error Alert - RAG Report Generator
 A separate workflow emails an alert when report generation fails.
