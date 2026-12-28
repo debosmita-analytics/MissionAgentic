@@ -54,7 +54,7 @@ flowchart LR
 ## How it works
 
 ### 1. Data ingestion (nightly, 2 AM)
-![Ingestion workflow](docs/images/ingestion-workflow.png)
+
 Workflow Name : RAG_Ingestion_Simple_Novacart
 
 <img width="1812" height="630" alt="ingestion-workflow" src="https://github.com/user-attachments/assets/32b8f31e-b8cf-4981-97cc-45e964976d49" />
@@ -79,7 +79,7 @@ Workflow Name : RAG_Ingestion_Simple_Novacart
 - Namespaces are cleared before reloading, so duplicates do not pile up
 
 ### 2. Chat agent
-![Chat agent workflow](docs/images/chat-agent-workflow.png)
+
 Workflow Name :RAG_Query_Simple_Novacart (1)
 
 <img width="1594" height="629" alt="chat-agent-workflow" src="https://github.com/user-attachments/assets/7a474921-54f6-49ed-8a2b-073e7ed7c69e" />
@@ -110,7 +110,7 @@ A request such as *"Generate the report for November 2025 vs October 2025"* goes
 Report sections: Executive Summary, Internal Performance, External Market, Comparison, Risks and Opportunities, Recommendations, Sources.
 
 ### 3. Report generation and delivery
-![Report delivery workflow](docs/images/report-delivery-workflow.png)
+
 Workflow Name : RAG_Automate_ReportGen&Email Delivery_simple_V1
 
 <img width="1669" height="610" alt="report-delivery-workflow" src="https://github.com/user-attachments/assets/28c488b6-9ca1-47d6-98c3-f27ed1632826" />
@@ -156,7 +156,7 @@ Workflow Name : RAG_Automate_ReportGen&Email Delivery_simple_V1
 - **Deliver:** approved reports go to the stakeholder; rejections send a notice
 
 ### 4. Error alert
-![Error alert workflow](docs/images/error-alert-workflow.png)
+Workflow Name : Error Alert - RAG Report Generator
 
 <img width="1290" height="540" alt="error-alert-workflow" src="https://github.com/user-attachments/assets/3f41c762-8b99-4582-8f1e-0fd6cd0dfddc" />
 
@@ -175,7 +175,7 @@ Workflow Name : RAG_Automate_ReportGen&Email Delivery_simple_V1
 
 
 
-Workflow Name : Error Alert - RAG Report Generator
+
 A separate workflow emails an alert when report generation fails.
 
 ## Key design decisions
